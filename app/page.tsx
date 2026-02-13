@@ -1,181 +1,217 @@
-'use client';
-
-import React, { useState, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
-import BillUpload from '@/components/dashboard/BillUpload';
-import BillsList from '@/components/dashboard/BillsList';
-import ComparisonDetails from '@/components/dashboard/ComparisonDetails';
-import BillHealthScore from '@/components/dashboard/BillHealthScore';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, TrendingDown } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
+import Header from '@/components/marketing/Header';
+import Footer from '@/components/marketing/Footer';
+import Section from '@/components/marketing/Section';
+import FeatureCard from '@/components/marketing/FeatureCard';
+import ComparisonCard from '@/components/marketing/ComparisonCard';
+import PricingCard from '@/components/marketing/PricingCard';
+import { Upload, Users, MessageSquare, Shield, FileText, BarChart3, Check } from 'lucide-react';
 
 export default function Home() {
-  const [bills, setBills] = useState<any[]>([]);
-  const [comparisons, setComparisons] = useState<any[]>([]);
-  const [selectedBill, setSelectedBill] = useState<any>(null);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    loadData();
-  }, []);
-
-  const loadData = async () => {
-    try {
-      setLoading(true);
-      const [billsData, comparisonsData] = await Promise.all([
-        base44.entities.Bill.list(),
-        base44.entities.Comparison.list()
-      ]);
-      setBills(billsData);
-      setComparisons(comparisonsData);
-
-      // Auto-select first bill if exists
-      if (billsData.length > 0 && !selectedBill) {
-        setSelectedBill(billsData[0]);
-      }
-    } catch (error) {
-      console.error('Error loading data:', error);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handleBillSelect = (bill: any) => {
-    setSelectedBill(bill);
-  };
-
-  const selectedComparison = selectedBill
-    ? comparisons.find(c => c.bill_id === selectedBill.id)
-    : null;
-
-  const totalPotentialSavings = comparisons.reduce(
-    (sum, c) => sum + (c.potential_savings || 0),
-    0
-  );
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-teal-50 to-blue-50">
-        <div className="text-center">
-          <Loader2 className="w-12 h-12 animate-spin text-teal-600 mx-auto mb-4" />
-          <p className="text-slate-600">Loading BillAI...</p>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-teal-50 to-blue-50">
-      <div className="container mx-auto px-4 py-8 max-w-7xl">
-        {/* Header */}
-        <div className="mb-8">
-          <h1 className="text-4xl font-bold text-slate-900 mb-2">
-            💰 BillAI
+    <div className="min-h-screen bg-white">
+      <Header />
+
+      {/* Hero Section */}
+      <Section className="pt-32 pb-16 sm:pt-40 sm:pb-24">
+        <div className="max-w-4xl mx-auto text-center">
+          <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-gray-900 mb-6 leading-tight">
+            You&apos;re Probably Overpaying.<br />We Prove It.
           </h1>
-          <p className="text-slate-600">
-            Smart bill comparison & savings recommendations
+          <p className="text-xl sm:text-2xl text-gray-600 mb-10 max-w-3xl mx-auto leading-relaxed">
+            Upload a bill or connect your account. We compare it to people like you and show how much you could save.
           </p>
-        </div>
-
-        {/* Stats Overview */}
-        {bills.length > 0 && (
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-slate-600">
-                  Total Bills Tracked
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-slate-900">{bills.length}</div>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-slate-600">
-                  Monthly Spending
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-slate-900">
-                  ${bills.reduce((sum, b) => sum + b.amount, 0).toFixed(0)}
-                </div>
-              </CardContent>
-            </Card>
-            <Card className="border-2 border-green-200 bg-green-50/50">
-              <CardHeader className="pb-3">
-                <CardTitle className="text-sm font-medium text-green-700 flex items-center gap-2">
-                  <TrendingDown className="w-4 h-4" />
-                  Potential Savings
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="text-3xl font-bold text-green-600">
-                  ${totalPotentialSavings.toFixed(0)}/mo
-                </div>
-                <p className="text-xs text-green-600 mt-1">
-                  ${(totalPotentialSavings * 12).toFixed(0)}/year
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        )}
-
-        {/* Health Score */}
-        {bills.length > 0 && comparisons.length > 0 && (
-          <div className="mb-8">
-            <BillHealthScore bills={bills} comparisons={comparisons} />
-          </div>
-        )}
-
-        {/* Main Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Left Sidebar - Bills List */}
-          <div className="lg:col-span-1 space-y-6">
-            <BillUpload onBillCreated={loadData} />
-            {bills.length > 0 && (
-              <BillsList
-                bills={bills}
-                comparisons={comparisons}
-                onSelectBill={handleBillSelect}
-                selectedBillId={selectedBill?.id}
-                onBillDeleted={loadData}
-              />
-            )}
-          </div>
-
-          {/* Right Content - Comparison Details */}
-          <div className="lg:col-span-2">
-            {selectedBill && selectedComparison ? (
-              <ComparisonDetails
-                comparison={selectedComparison}
-                bill={selectedBill}
-              />
-            ) : (
-              <Card>
-                <CardContent className="p-12 text-center">
-                  <div className="text-6xl mb-4">📊</div>
-                  <h3 className="text-xl font-semibold text-slate-700 mb-2">
-                    Welcome to BillAI!
-                  </h3>
-                  <p className="text-slate-500">
-                    {bills.length === 0
-                      ? 'Add your first bill to get started with personalized savings recommendations.'
-                      : 'Select a bill from the list to view detailed comparison and savings opportunities.'}
-                  </p>
-                </CardContent>
-              </Card>
-            )}
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/dashboard">
+              <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-lg px-8 py-6 h-auto">
+                Check My Bills
+              </Button>
+            </Link>
+            <Link href="/how-it-works">
+              <Button size="lg" variant="outline" className="text-lg px-8 py-6 h-auto border-2 border-gray-900 text-gray-900 hover:bg-gray-50">
+                See How It Works
+              </Button>
+            </Link>
           </div>
         </div>
+      </Section>
 
-        {/* Footer */}
-        <div className="mt-12 text-center text-sm text-slate-500">
-          <p>BillAI - Smart Bill Management &amp; Savings Platform</p>
-          <p className="mt-1">Built with Next.js, TypeScript, and Base44 SDK</p>
+      {/* How It Works */}
+      <Section className="bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-16">
+            See if you&apos;re overpaying in under 60 seconds
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+            <FeatureCard
+              icon={Upload}
+              title="1. Upload a bill or connect"
+              description="Upload a bill or connect your bank (secure & read-only). We support internet, phone, streaming, insurance, and more."
+            />
+            <FeatureCard
+              icon={Users}
+              title="2. We compare it"
+              description="We compare it to anonymized users in your area with similar situations and usage patterns."
+            />
+            <FeatureCard
+              icon={MessageSquare}
+              title="3. Get cheaper options"
+              description="Get cheaper options and exact negotiation scripts to lower your bill immediately."
+            />
+          </div>
         </div>
-      </div>
+      </Section>
+
+      {/* Example Comparison */}
+      <Section>
+        <div className="max-w-4xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-4">
+            Compare your bills to people like you
+          </h2>
+          <p className="text-lg text-gray-600 text-center mb-12">
+            See exactly where you stand and how much you could save
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <ComparisonCard
+              billType="Internet"
+              yourAmount={92}
+              typicalMin={55}
+              typicalMax={70}
+              potentialSavings={26}
+            />
+            <ComparisonCard
+              billType="Phone"
+              yourAmount={78}
+              typicalMin={45}
+              typicalMax={60}
+              potentialSavings={20}
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* Why BillAI */}
+      <Section className="bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-16">
+            Why BillAI
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="text-center">
+              <div className="text-4xl mb-4">✓</div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">No budgeting</h3>
+              <p className="text-sm text-gray-600">No spreadsheets or complex tracking required</p>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl mb-4">✓</div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">No spreadsheets</h3>
+              <p className="text-sm text-gray-600">Everything is automated and simple</p>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl mb-4">✓</div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">No guilt</h3>
+              <p className="text-sm text-gray-600">Just facts about your spending</p>
+            </div>
+            <div className="text-center">
+              <div className="text-4xl mb-4">✓</div>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">Just proof</h3>
+              <p className="text-sm text-gray-600">Clear evidence and action steps</p>
+            </div>
+          </div>
+        </div>
+      </Section>
+
+      {/* Trust & Privacy */}
+      <Section>
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-16">
+            Your data is safe with us
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <FeatureCard
+              icon={Shield}
+              title="Bank-level encryption"
+              description="Your data is encrypted with industry-standard security protocols"
+            />
+            <FeatureCard
+              icon={Users}
+              title="Data anonymized"
+              description="All comparisons use anonymized data that can't be traced back to you"
+            />
+            <FeatureCard
+              icon={FileText}
+              title="Read-only access"
+              description="We only read your data. We never move or modify anything"
+            />
+            <FeatureCard
+              icon={BarChart3}
+              title="Never sell data"
+              description="We make money from subscriptions, not selling your information"
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* Pricing */}
+      <Section className="bg-gray-50">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 text-center mb-4">
+            Simple, transparent pricing
+          </h2>
+          <p className="text-lg text-gray-600 text-center mb-16">
+            Most users save more than the subscription costs
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <PricingCard
+              name="Free"
+              price="$0"
+              description="Try BillAI with one bill comparison"
+              features={[
+                '1 bill comparison',
+                'Basic savings analysis',
+                'Area-based comparison',
+                'Secure and private',
+              ]}
+              cta="Get Started Free"
+            />
+            <PricingCard
+              name="Pro"
+              price="$5"
+              period="month"
+              description="Full access to all features"
+              features={[
+                'Unlimited bill comparisons',
+                'Price increase alerts',
+                'Negotiation scripts',
+                'Priority support',
+                'Annual savings report',
+              ]}
+              cta="Start Saving Now"
+              highlighted
+            />
+          </div>
+        </div>
+      </Section>
+
+      {/* Final CTA */}
+      <Section>
+        <div className="max-w-3xl mx-auto text-center">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-6">
+            Stop Guessing. Start Paying Less.
+          </h2>
+          <p className="text-xl text-gray-600 mb-10">
+            Join thousands of people who have discovered they&apos;re overpaying and taken action.
+          </p>
+          <Link href="/dashboard">
+            <Button size="lg" className="bg-gray-900 hover:bg-gray-800 text-lg px-10 py-6 h-auto">
+              Check My Bills
+            </Button>
+          </Link>
+        </div>
+      </Section>
+
+      <Footer />
     </div>
   );
 }

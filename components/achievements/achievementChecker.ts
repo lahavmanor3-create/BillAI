@@ -3,33 +3,33 @@ import { showAchievementUnlock } from './AchievementNotification';
 
 export const ACHIEVEMENTS_DATA = {
   // Getting Started
-  first_bill: { name: 'First Steps', desc: 'Add your first bill', icon: 'https://cdn-icons-png.flaticon.com/512/2738/2738558.png', rarity: 'common' },
-  first_comparison: { name: 'Price Check', desc: 'Run your first comparison', icon: 'https://cdn-icons-png.flaticon.com/512/2311/2311524.png', rarity: 'common' },
-  first_goal: { name: 'Goal Setter', desc: 'Create your first savings goal', icon: 'https://cdn-icons-png.flaticon.com/512/1534/1534938.png', rarity: 'common' },
+  first_bill: { name: 'First Steps', desc: 'Add your first bill', icon: 'https://cdn-icons-png.flaticon.com/512/2738/2738558.png', rarity: 'common' as const },
+  first_comparison: { name: 'Price Check', desc: 'Run your first comparison', icon: 'https://cdn-icons-png.flaticon.com/512/2311/2311524.png', rarity: 'common' as const },
+  first_goal: { name: 'Goal Setter', desc: 'Create your first savings goal', icon: 'https://cdn-icons-png.flaticon.com/512/1534/1534938.png', rarity: 'common' as const },
 
   // Bill Management
-  bills_5: { name: 'Bill Collector', desc: 'Track 5 bills', icon: 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png', rarity: 'common' },
-  bills_10: { name: 'Power Tracker', desc: 'Track 10 bills', icon: 'https://cdn-icons-png.flaticon.com/512/2920/2920277.png', rarity: 'uncommon' },
-  bills_25: { name: 'Organization Master', desc: 'Track 25 bills', icon: 'https://cdn-icons-png.flaticon.com/512/3594/3594635.png', rarity: 'rare' },
+  bills_5: { name: 'Bill Collector', desc: 'Track 5 bills', icon: 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png', rarity: 'common' as const },
+  bills_10: { name: 'Power Tracker', desc: 'Track 10 bills', icon: 'https://cdn-icons-png.flaticon.com/512/2920/2920277.png', rarity: 'uncommon' as const },
+  bills_25: { name: 'Organization Master', desc: 'Track 25 bills', icon: 'https://cdn-icons-png.flaticon.com/512/3594/3594635.png', rarity: 'rare' as const },
 
   // Savings
-  save_50: { name: 'Smart Saver', desc: 'Save $50 total', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135706.png', rarity: 'common' },
-  save_100: { name: 'Century Club', desc: 'Save $100 total', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721788.png', rarity: 'uncommon' },
-  save_500: { name: 'Half Grand', desc: 'Save $500 total', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135679.png', rarity: 'rare' },
-  save_1000: { name: 'Grand Saver', desc: 'Save $1,000 total', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721666.png', rarity: 'rare' },
+  save_50: { name: 'Smart Saver', desc: 'Save $50 total', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135706.png', rarity: 'common' as const },
+  save_100: { name: 'Century Club', desc: 'Save $100 total', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721788.png', rarity: 'uncommon' as const },
+  save_500: { name: 'Half Grand', desc: 'Save $500 total', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135679.png', rarity: 'rare' as const },
+  save_1000: { name: 'Grand Saver', desc: 'Save $1,000 total', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721666.png', rarity: 'rare' as const },
 
   // Negotiation
-  first_negotiation: { name: 'Smooth Talker', desc: 'Complete first negotiation', icon: 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png', rarity: 'uncommon' },
-  negotiation_success: { name: 'Deal Maker', desc: 'Successfully negotiate a lower rate', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135768.png', rarity: 'uncommon' },
+  first_negotiation: { name: 'Smooth Talker', desc: 'Complete first negotiation', icon: 'https://cdn-icons-png.flaticon.com/512/2991/2991148.png', rarity: 'uncommon' as const },
+  negotiation_success: { name: 'Deal Maker', desc: 'Successfully negotiate a lower rate', icon: 'https://cdn-icons-png.flaticon.com/512/3135/3135768.png', rarity: 'uncommon' as const },
 
   // Goals
-  goal_achieved: { name: 'Goal Getter', desc: 'Achieve your first goal', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721788.png', rarity: 'uncommon' },
+  goal_achieved: { name: 'Goal Getter', desc: 'Achieve your first goal', icon: 'https://cdn-icons-png.flaticon.com/512/2721/2721788.png', rarity: 'uncommon' as const },
 
   // Provider Switching
-  first_switch: { name: 'Change Agent', desc: 'Switch your first provider', icon: 'https://cdn-icons-png.flaticon.com/512/2920/2920277.png', rarity: 'uncommon' },
+  first_switch: { name: 'Change Agent', desc: 'Switch your first provider', icon: 'https://cdn-icons-png.flaticon.com/512/2920/2920277.png', rarity: 'uncommon' as const },
 
   // Dashboard
-  customizer: { name: 'Personal Touch', desc: 'Customize dashboard layout', icon: 'https://cdn-icons-png.flaticon.com/512/1584/1584942.png', rarity: 'uncommon' },
+  customizer: { name: 'Personal Touch', desc: 'Customize dashboard layout', icon: 'https://cdn-icons-png.flaticon.com/512/1584/1584942.png', rarity: 'uncommon' as const },
 };
 
 let unlockedCache = new Set();
